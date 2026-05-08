@@ -4,23 +4,6 @@ A role-based task management system built with FastAPI + React.
 
 ---
 
-## 🐛 Bugs Fixed in This Version
-
-### Backend
-| File | Bug | Fix |
-|------|-----|-----|
-| `main.py` | Used `from ..database import` (relative import — crashes when run directly) | Changed to `from database import` (flat import) |
-| `main.py` | `app.include_router(auth)` — passed the module, not the router | Changed to `from routers.auth import router as auth_router` then `app.include_router(auth_router)` |
-| `main.py` | Same bug for users and tasks routers | Fixed same way |
-
-### Frontend
-| File | Bug | Fix |
-|------|-----|-----|
-| `src/App.jsx` | File was **completely empty** — caused blank white screen | Removed empty App.jsx; `App.js` already had the correct full code |
-| `src/index.css` | `@tailwind` directives were commented out — all Tailwind classes stopped working | Uncommented `@tailwind base/components/utilities` |
-
----
-
 ## 🚀 How to Run
 
 ### Backend
